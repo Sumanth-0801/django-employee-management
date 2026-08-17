@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee List</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #f4f7f6;
+            color: #17211d;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #0f9d58;
+            color: white;
+            padding: 18px 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
+        }
+
+        /* Header */
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #6b7771;
+            font-size: 14px;
+        }
+
+        /* Add Button */
+
+        .add-btn {
+            background: #0f9d58;
+            color: white;
+            text-decoration: none;
+
+            padding: 12px 20px;
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #087f45;
+        }
+
+        /* Card */
+
+        .table-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Table Header */
+
+        .table-header {
+            padding: 22px 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 1px solid #edf0ee;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+        }
+
+        .employee-count {
+            color: #6b7771;
+            font-size: 13px;
+        }
+
+        /* Search */
+
+        .search-box {
+            padding: 12px 15px;
+            border: 1px solid #d9e1dd;
+            border-radius: 7px;
+            outline: none;
+
+            font-family: Inter, sans-serif;
+            font-size: 13px;
+
+            width: 220px;
+        }
+
+        .search-box:focus {
+            border-color: #0f9d58;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #f8faf9;
+            color: #59655f;
+
+            text-align: left;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            padding: 15px 20px;
+
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 17px 20px;
+
+            border-top: 1px solid #edf0ee;
+
+            font-size: 14px;
+            color: #344039;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fcfa;
+        }
+
+        /* ID */
+
+        .employee-id {
+            color: #7a857f;
+            font-weight: 500;
+        }
+
+        /* Employee Name */
+
+        .employee-name {
+            color: #17211d;
+            font-weight: 600;
+        }
+
+        /* Department */
+
+        .department {
+            display: inline-block;
+
+            background: #e9f7ef;
+            color: #0f8a4d;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Salary */
+
+        .salary {
+            color: #0f9d58;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #7a857f;
+            font-size: 14px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .navbar {
+                padding: 16px 4%;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Employee Management
+        </div>
+
+        <a href="{% url 'employee_list' %}" class="nav-link">
+            Employees
+        </a>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+                <h1>Employee List</h1>
+
+                <p>
+                    Manage and view all employees in your organization.
+                </p>
+            </div>
+
+            <a href="{% url 'employee_add' %}" class="add-btn">
+                + Add Employee
+            </a>
+
+        </div>
+
+
+        <!-- Table Card -->
+
+        <div class="table-card">
+
+            <div class="table-header">
+
+                <div>
+                    <h2>All Employees</h2>
+
+                    <span class="employee-count">
+                        Employee records
+                    </span>
+                </div>
+
+                <input type="text" id="searchInput" class="search-box" placeholder="Search employees...">
+
+            </div>
+
+
+            <!-- Responsive Table -->
+
+            <div class="table-wrapper">
+
+                <table id="employeeTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for employee in employees %}
+
+                        <tr>
+
+                            <td class="employee-id">
+                                #{{ employee.id }}
+                            </td>
+
+                            <td class="employee-name">
+                                {{ employee.name }}
+                            </td>
+
+                            <td>
+                                {{ employee.email }}
+                            </td>
+
+                            <td>
+                                {{ employee.phone }}
+                            </td>
+
+                            <td>
+                                <span class="department">
+                                    {{ employee.department }}
+                                </span>
+                            </td>
+
+                            <td class="salary">
+                                ₹{{ employee.salary }}
+                            </td>
+                            <td>
+                                <a href="{% url 'employee_edit' employee.id %}">
+                                    Edit
+                                </a>
+                                |
+
+                                <a href="{% url 'employee_delete' employee.id %}">
+                                    Delete
+                                </a>
+                            </td>
+
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                <div class="empty">
+
+                                    <h3>No Employees Found</h3>
+
+                                    <p>
+                                        There are currently no employees
+                                        in the system.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Search JavaScript -->
+
+    <script>
+
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("keyup", function () {
+
+            const searchValue = this.value.toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#employeeTable tbody tr"
+            );
+
+            rows.forEach(function (row) {
+
+                const text = row.textContent.toLowerCase();
+
+                if (text.includes(searchValue)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
